@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .container {
+    
+      margin: 0 auto;
+    
+    }
+    /* Partner Logos Section */
+    .partner-section {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .slider-layer {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+    .slider-layer::before,
+    .slider-layer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 80px;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .slider-layer::before {
+      left: 0;
+      background: linear-gradient(to right, rgba(228, 246, 245, 1) 0%, rgba(228, 246, 245, 0) 100%);
+    }
+    .slider-layer::after {
+      right: 0;
+      background: linear-gradient(to left, rgba(228, 246, 245, 1) 0%, rgba(228, 246, 245, 0) 100%);
+    }
+    .slider-track {
+      display: flex;
+      align-items: center;
+      white-space: nowrap; /* Ensures images stay on one line */
+      will-change: transform; /* Optimize for smooth animation */
+    }
+    .slider-track img {
+      width: 140px;
+      height: 80px;
+      margin: 0 30px;
+      object-fit: contain;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+    .slider-track img:hover {
+      transform: scale(1.1);
+    }
+    @media (max-width: 768px) {
+      .slider-track img {
+        width: 110px;
+        height: 60px;
+        margin: 0 15px;
+      }
+    }
+    @media (max-width: 480px) {
+      .slider-track img {
+        width: 95px;
+        height: 50px;
+        margin: 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Partner Logos Section -->
+    <div class="partner-section">
+      <!-- Row 1: Scroll Left -->
+      <div class="slider-layer">
+        <div class="slider-track" id="logos-track-1">
+          <!-- Logos will be duplicated and animated here by JS -->
+        </div>
+      </div>
+      <!-- Row 2: Scroll Right -->
+      <div class="slider-layer">
+        <div class="slider-track" id="logos-track-2">
+          <!-- Logos will be duplicated and animated here by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Logo data
+    const logos = [
+      "https://i.postimg.cc/6q42mN7K/image.png",
+      "https://i.postimg.cc/4dmQsqKL/image-1.png",
+      "https://i.postimg.cc/Sxd68kC1/image-2.png",
+      "https://i.postimg.cc/cLF3CTGV/image-3.png",
+      "https://i.postimg.cc/zGvBtr4c/image-4.png",
+      "https://i.postimg.cc/ZYPxZ80h/image-5.png",
+      "https://i.postimg.cc/L6bYM5kp/image-6.png",
+      "https://i.postimg.cc/5txM7qHN/image-7.png",
+      "https://i.postimg.cc/MTnZ5b4f/image-8.png",
+      "https://i.postimg.cc/V5yxjjQw/image-9.png",
+      "https://i.postimg.cc/2SnZFmvN/image-10.png",
+      "https://i.postimg.cc/W3yzcfr7/image-11.png"
+    ];
+    const logos2 = [
+      "https://i.postimg.cc/tgCFXwZ0/image-12.png",
+      "https://i.postimg.cc/7Zq2VdNC/image-13.png",
+      "https://i.postimg.cc/6p68RR9n/image-14.png",
+      "https://i.postimg.cc/SNkRF8Y3/image-15.png",
+      "https://i.postimg.cc/BnwnKV7f/image-16.png",
+      "https://i.postimg.cc/TwjxC70w/image-17.png",
+      "https://i.postimg.cc/GhmRxjyL/image-18.png",
+      "https://i.postimg.cc/wTGCcYz2/image-19.png",
+      "https://i.postimg.cc/YS38RQg7/image-20.png",
+      "https://i.postimg.cc/MGN0dtTh/image-21.png",
+      "https://i.postimg.cc/x8SvSCL5/image-22.png",
+      "https://i.postimg.cc/rwY5wgSK/image-23.png"
+    ];
+
+    class InfiniteSlider {
+      constructor(containerId, items, direction = 'left') {
+        this.container = document.getElementById(containerId);
+        this.items = items;
+        this.direction = direction;
+        this.position = 0;
+        this.animationId = null;
+        this.isRunning = false;
+        this.speed = this.getSpeed(); // Initial speed based on current screen size
+
+        this.init();
+      }
+
+      init() {
+        this.setupHTML();
+        // For right-to-left, initialize position to show the "end" of the track
+        if (this.direction === 'right') {
+          let firstSetWidth = 0;
+          if (this.container.children.length > 0) {
+            const firstChild = this.container.children[0];
+            const childWidth = firstChild.offsetWidth +
+                               parseInt(window.getComputedStyle(firstChild).marginLeft) +
+                               parseInt(window.getComputedStyle(firstChild).marginRight);
+            firstSetWidth = childWidth * this.items.length; // Width of one full original set
+          }
+          this.position = -firstSetWidth; // Start one full set to the left
+          this.container.style.transform = `translateX(${this.position}px)`;
+        }
+        this.start();
+        this.setupHoverPause();
+      }
+
+      setupHTML() {
+        this.container.innerHTML = '';
+        // Duplicate items enough times to ensure continuous scroll without gaps
+        // 3 sets are usually sufficient for seamless dynamic appending/prepending
+        const initialDuplicates = 3;
+        for (let i = 0; i < initialDuplicates; i++) {
+          this.items.forEach((item, itemIndex) => {
+            const img = document.createElement('img');
+            img.src = item;
+            img.alt = `Partner Logo ${itemIndex + 1}`;
+            this.container.appendChild(img);
+          });
+        }
+      }
+
+      start() {
+        if (this.isRunning) return;
+        this.isRunning = true;
+        this.animate();
+      }
+
+      stop() {
+        this.isRunning = false;
+        if (this.animationId) {
+          cancelAnimationFrame(this.animationId);
+        }
+      }
+
+      animate() {
+        if (!this.isRunning) return;
+
+        const moveAmount = this.speed * (this.direction === 'left' ? -1 : 1);
+        this.position += moveAmount;
+        this.container.style.transform = `translateX(${this.position}px)`;
+
+        if (this.container.children.length > 0) {
+          if (this.direction === 'left') {
+            const firstChild = this.container.children[0];
+            const childWidth = firstChild.offsetWidth +
+                               parseInt(window.getComputedStyle(firstChild).marginLeft) +
+                               parseInt(window.getComputedStyle(firstChild).marginRight);
+
+            // If the first child has moved completely out of view to the left
+            if (this.position <= -childWidth) {
+              this.container.appendChild(firstChild); // Move it to the end
+              this.position += childWidth; // Adjust position to compensate for moved element
+              this.container.style.transform = `translateX(${this.position}px)`;
+            }
+          } else { // direction === 'right'
+            const lastChild = this.container.children[this.container.children.length - 1];
+            const childWidth = lastChild.offsetWidth +
+                               parseInt(window.getComputedStyle(lastChild).marginLeft) +
+                               parseInt(window.getComputedStyle(lastChild).marginRight);
+
+            // If the track has shifted right enough that the last child is now visible at the start
+            // and we need to move it to the beginning to continue the loop.
+            // The condition `this.position >= 0` means the track has moved past its initial "zero" point.
+            if (this.position >= 0) {
+              this.container.prepend(lastChild); // Move it to the beginning
+              this.position -= childWidth; // Adjust position to compensate for moved element
+              this.container.style.transform = `translateX(${this.position}px)`;
+            }
+          }
+        }
+
+        this.animationId = requestAnimationFrame(() => this.animate());
+      }
+
+      setupHoverPause() {
+        // Attach listeners to the parent .slider-layer to pause the animation
+        this.container.closest('.slider-layer').addEventListener('mouseenter', () => this.stop());
+        this.container.closest('.slider-layer').addEventListener('mouseleave', () => this.start());
+      }
+
+      getSpeed() {
+        const screenWidth = window.innerWidth;
+        if (screenWidth < 576) {
+          return 0.5; // Slower on mobile
+        } else if (screenWidth < 992) {
+          return 0.75; // Medium on tablets
+        } else {
+          return 1; // Default for desktops
+        }
+      }
+
+      updateSpeed(newSpeed) {
+        this.speed = newSpeed;
+      }
+    }
+
+    // Debounce function to limit how often a function is called on resize
+    function debounce(func, wait) {
+      let timeout;
+      return function() {
+        const context = this;
+        const args = arguments;
+        clearTimeout(timeout);
+        timeout = setTimeout(() => func.apply(context, args), wait);
+      };
+    }
+
+    // Initialize when DOM is loaded
+    document.addEventListener('DOMContentLoaded', () => {
+      const logoSlider1 = new InfiniteSlider('logos-track-1', logos, 'left');
+      const logoSlider2 = new InfiniteSlider('logos-track-2', logos2, 'right');
+
+      // Handle window resize and orientation change
+      const handleResize = debounce(() => {
+        const newSpeed = logoSlider1.getSpeed(); // Get responsive speed
+        logoSlider1.updateSpeed(newSpeed);
+        logoSlider2.updateSpeed(newSpeed);
+
+        // Re-initialize sliders to re-calculate initial positions and content
+        // This might cause a momentary jump on resize, but ensures correct layout.
+        logoSlider1.stop();
+        logoSlider2.stop();
+        logoSlider1.init();
+        logoSlider2.init();
+      }, 250); // Debounce for 250ms
+
+      window.addEventListener('resize', handleResize);
+      window.addEventListener('orientationchange', handleResize);
+    });
+  </script>
+</body>
+</html>

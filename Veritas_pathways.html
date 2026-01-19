@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WordPress Menu System</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+   
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      /* WordPress Menu System Styles */
+      body {
+        font-family: "Open Sans", sans-serif; /* Changed to Open Sans */
+        margin: 0;
+        padding: 0;
+  
+      }
+      #wp-custom-menu-system * {
+        box-sizing: border-box;
+      }
+      /* Header with logo */
+      .wp-header-logo {
+        position: fixed;
+        top: 30px;
+        left: 30px;
+        z-index: 999997;
+        transition: opacity 0.3s ease;
+        opacity: 1;
+        transform: none !important;
+      }
+      .wp-header-logo.hidden {
+        opacity: 0;
+      }
+      .wp-header-logo img {
+        max-height: 80px;
+        max-width: 200px;
+      }
+      /* Menu trigger button */
+      .wp-menu-trigger {
+        position: fixed;
+        top: 30px;
+        right: 32px;
+        z-index: 999998;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        cursor: pointer;
+        font-family: "Open Sans", sans-serif; /* Changed to Open Sans */
+      }
+      .wp-menu-text {
+        color: white;
+        font-size: 18px;
+        letter-spacing: 2px;
+        font-weight: 500;
+      }
+      .wp-burger-bg {
+        width: 48px;
+        height: 48px;
+        background: #22b2a8;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .wp-burger {
+        width: 28px;
+        height: 28px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: 4px;
+        align-items: center;
+        justify-items: center;
+      }
+      .wp-burger span {
+        width: 6px;
+        height: 6px;
+        background: white;
+        border-radius: 50%;
+        display: block;
+      }
+      /* Menu overlay */
+      .wp-menu-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 999999;
+        display: none;
+        flex-direction: column;
+        min-height: 100vh;
+        font-family: "Open Sans", sans-serif; /* Changed to Open Sans */
+        background-image: url("https://i.ibb.co/V05jNYny/portrait-three-smiling-graduate-friends-graduation-robes-university-campus-with-diploma.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+      .wp-menu-overlay::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(30, 30, 30, 0.75);
+        backdrop-filter: blur(7px) brightness(0.9);
+        z-index: 1;
+      }
+      /* All inner content must be above the overlay */
+      .wp-menu-overlay * {
+        position: relative;
+        z-index: 2;
+      }
+      .wp-menu-overlay.active {
+        display: flex;
+      }
+      .wp-menu-item.active {
+        color: #79e2d7 !important;
+      }
+      /* Close button */
+      .wp-close-btn {
+        position: absolute !important;
+        top: 30px !important;
+        right: 32px !important;
+        background: #22b2a8 !important;
+        color: #fff !important;
+        border: none !important;
+        border-radius: 50% !important;
+        width: 48px !important;
+        height: 48px !important;
+        font-size: 28px !important;
+        cursor: pointer !important;
+        z-index: 1000000 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+        transition: background 0.2s !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        line-height: 1 !important;
+      }
+   
+      /* Menu header */
+      .wp-menu-header {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 32px 0 0 48px;
+        min-height: 60px;
+      }
+      .wp-menu-logo {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0;
+        background: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .wp-menu-logo img {
+        max-width: 180px;
+        max-height: 180px;
+        border-radius: 0;
+        object-fit: contain;
+        background: transparent;
+      }
+      /* Menu content - Horizontal centering only */
+      .wp-menu-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        padding-top: 30px;
+        position: relative;
+      }
+      .wp-menu-main {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        position: relative;
+      }
+      .wp-menu-left {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        flex: 0 0 370px;
+        margin-right: 40px;
+      }
+      .wp-menu-item {
+        font-size: 22px;
+        font-weight: 500;
+        margin-bottom: 16px;
+        color: #f5f5dc; /* Original color */
+        cursor: pointer;
+        transition: color 0.18s, letter-spacing 0.18s;
+        text-align: right;
+        letter-spacing: 0.5px;
+        padding: 6px 0 6px 12px;
+        border-radius: 6px 0 0 6px;
+        position: relative;
+        background: none;
+        border: none;
+        outline: none;
+        font-family: inherit;
+        text-decoration: none;
+        display: block;
+      }
+      .wp-menu-item:last-child {
+        margin-bottom: 0;
+      }
+      .wp-menu-item.active,
+      .wp-menu-item:hover {
+        color: #f5f5dc; /* Original color */
+        background: none;
+        letter-spacing: 2px;
+      }
+      .wp-menu-divider {
+        width: 2px;
+        height: 340px;
+        background: #fff;
+        opacity: 0.7;
+        margin: 0 40px;
+        border-radius: 2px;
+        box-shadow: 0 0 8px 0 #fff2;
+      }
+      .wp-menu-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-left: 40px;
+        min-width: 320px;
+        max-width: 400px;
+        max-height: 60vh;
+        overflow-y: auto;
+        padding-right: 10px;
+      }
+      /* Custom scrollbar for submenu */
+      .wp-menu-right::-webkit-scrollbar {
+        width: 6px;
+      }
+      .wp-menu-right::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+      }
+      .wp-menu-right::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 3px;
+      }
+      .wp-menu-right::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.5);
+      }
+      /* Firefox scrollbar */
+      .wp-menu-right {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.3) rgba(255, 255, 255, 0.1);
+      }
+      .wp-submenu-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #fff8e7; /* Original color */
+        letter-spacing: 1px;
+      }
+      .wp-submenu-link {
+        font-size: 16px;
+        color: #fff8e7; /* Original color */
+        font-weight: 400;
+        margin-bottom: 10px;
+        text-decoration: none;
+        transition: color 0.18s;
+        border-radius: 4px;
+        padding: 4px 10px;
+        display: block;
+      }
+      .wp-submenu-link:hover {
+        color: #fff8e7; /* Original color */
+        background: none;
+        text-decoration: underline;
+      }
+      /* Mobile menu */
+      .wp-mobile-menu {
+        display: none;
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .wp-mobile-menu-item {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .wp-mobile-menu-item:last-child {
+        border-bottom: none;
+      }
+      .wp-mobile-main-link {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+        color: #f5f5dc; /* Original color */
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: color 0.18s;
+      }
+      .wp-mobile-main-link:hover {
+        color: #fff;
+      }
+      .wp-mobile-arrow {
+        font-size: 14px;
+        transition: transform 0.3s ease;
+      }
+      .wp-mobile-menu-item.active .wp-mobile-arrow {
+        transform: rotate(180deg);
+      }
+      .wp-mobile-submenu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        background: rgba(0, 0, 0, 0.2);
+        margin-top: 0;
+      }
+      .wp-mobile-submenu.active {
+        max-height: 400px;
+        overflow-y: auto;
+      }
+      .wp-mobile-submenu a {
+        display: block;
+        color: #fff8e7; /* Original color */
+        font-weight: 400;
+        padding: 12px 20px;
+        text-decoration: none;
+        font-size: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        transition: background 0.2s;
+      }
+      .wp-mobile-submenu a:last-child {
+        border-bottom: none;
+      }
+      .wp-mobile-submenu a:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+      }
+      /* Bottom links */
+      .wp-bottom-links {
+        position: absolute;
+        bottom: 32px;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 44px;
+        color: #e0e0e0; /* Original color */
+        font-size: 18px;
+        opacity: 0.85;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        text-shadow: 0 1px 2px #0002;
+      }
+      .wp-bottom-links span {
+        transition: color 0.18s;
+        cursor: pointer;
+      }
+      .wp-bottom-links span:hover {
+        color: #22b2a8;
+      }
+      .wp-bottom-links a {
+        color: inherit;
+        text-decoration: none;
+      }
+      /* Tablet responsive */
+      @media (max-width: 1024px) {
+        .wp-menu-main {
+          margin-left: 0;
+        }
+        .wp-menu-left {
+          margin-left: 0;
+          margin-right: 30px;
+          flex: 0 0 300px;
+        }
+        .wp-menu-right {
+          margin-left: 30px;
+          min-width: 280px;
+          max-width: 350px;
+        }
+      }
+      /* Mobile responsive */
+      @media (max-width: 768px) {
+        .wp-header-logo {
+          top: 15px;
+          left: 15px;
+        }
+        .wp-header-logo img {
+          max-height: 40px;
+        }
+        .wp-menu-trigger {
+          top: 20px;
+          right: 20px;
+          gap: 12px;
+        }
+        .wp-menu-text {
+          font-size: 16px;
+        }
+        .wp-burger-bg {
+          width: 40px;
+          height: 40px;
+        }
+        .wp-burger {
+          width: 24px;
+          height: 24px;
+          gap: 3px;
+        }
+        .wp-burger span {
+          width: 5px;
+          height: 5px;
+        }
+        .wp-close-btn {
+          top: 20px !important;
+          right: 20px !important;
+          width: 40px !important;
+          height: 40px !important;
+          font-size: 22px !important;
+        }
+        .wp-menu-header {
+          padding: 20px;
+          justify-content: flex-start;
+        }
+        .wp-menu-logo img {
+          max-width: 80px;
+          max-height: 80px;
+        }
+        .wp-menu-content {
+          padding-top: 0;
+        }
+        .wp-menu-main {
+          display: none;
+        }
+        .wp-mobile-menu {
+          display: block;
+        }
+        .wp-bottom-links {
+          position: relative;
+          bottom: auto;
+          margin-top: 30px;
+          gap: 20px;
+          font-size: 14px;
+          flex-wrap: wrap;
+          padding: 0 20px;
+        }
+        .wp-desktop-only {
+          display: none;
+        }
+      }
+      /* Small mobile */
+      @media (max-width: 480px) {
+        .wp-header-logo img {
+          max-height: 35px;
+        }
+        .wp-mobile-main-link {
+          font-size: 16px;
+          padding: 12px 0;
+        }
+        .wp-mobile-submenu a {
+          font-size: 14px;
+          padding: 10px 15px;
+        }
+        .wp-bottom-links {
+          font-size: 12px;
+          gap: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header Logo (visible when scrolling) -->
+    <div class="wp-header-logo">
+      <a href="https://education.veritaspathways.co.uk/" style="display: block">
+        <img src="https://i.postimg.cc/RCLmqbr0/Logo-1.png" alt="Logo" />
+      </a>
+    </div>
+    <!-- WordPress Menu System -->
+    <div id="wp-custom-menu-system">
+      <!-- Menu trigger button -->
+      <div class="wp-menu-trigger" id="wpMenuTrigger">
+        <span class="wp-menu-text"></span>
+        <div class="wp-burger-bg">
+          <div class="wp-burger">
+            <span></span><span></span><span></span> <span></span><span></span
+            ><span></span> <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+      <!-- Menu overlay -->
+      <div class="wp-menu-overlay" id="wpMenuOverlay">
+        <button class="wp-close-btn" id="wpCloseBtn">
+         ×
+        </button>
+        <div class="wp-menu-header">
+          <div class="wp-menu-logo">
+            <img src="https://i.postimg.cc/RCLmqbr0/Logo-1.png" alt="Logo" />
+          </div>
+        </div>
+        <div class="wp-menu-content">
+          <!-- Desktop menu -->
+          <div class="wp-menu-main">
+            <div class="wp-menu-left">
+              <a
+                href="https://education.veritaspathways.co.uk/about-us/"
+                class="wp-menu-item active"
+                data-menu="about"
+                >About</a
+              >
+              <a
+                href="https://education.veritaspathways.co.uk/our-courses/"
+                class="wp-menu-item"
+                data-menu="courses"
+                >Our Courses</a
+              >
+              <a
+                href="https://education.veritaspathways.co.uk/application-process"
+                class="wp-menu-item"
+                data-menu="application_process"
+                >Application Process</a
+              >
+              <a
+                href="https://education.veritaspathways.co.uk/application-from/"
+                class="wp-menu-item"
+                data-menu="application_form"
+                >Application Form</a
+              >
+              <a
+                href="https://education.veritaspathways.co.uk/faq/"
+                class="wp-menu-item"
+                data-menu="faq"
+                >FAQ</a
+              >
+              <a
+                href="https://education.veritaspathways.co.uk/contact/"
+                class="wp-menu-item"
+                data-menu="contact"
+                >Contact Us</a
+              >
+            </div>
+            <div class="wp-menu-divider"></div>
+            <div class="wp-menu-right" id="wpSubmenuContainer">
+              <!-- Submenu items will be populated here -->
+            </div>
+          </div>
+          <!-- Mobile menu -->
+          <div class="wp-mobile-menu" id="wpMobileMenu">
+            <div class="wp-mobile-menu-item">
+              <a
+                href="https://education.veritaspathways.co.uk/about-us/"
+                class="wp-mobile-main-link"
+                data-menu="about"
+              >
+                <span>About</span>
+                <span class="wp-mobile-arrow"
+                  ><i class="fa-solid fa-angle-down"></i
+                ></span>
+              </a>
+              <div class="wp-mobile-submenu" id="wp-mobile-about">
+                <a href="https://education.veritaspathways.co.uk/about-us/"
+                  >About Us</a
+                >
+              <a href="https://education.veritaspathways.co.uk/vision-mission"
+                  >Vision & Mission</a
+                > 
+                <a href="https://education.veritaspathways.co.uk/why-veritas-pathways/"
+                  >Why Veritas Pathways</a
+                >
+                <a href="https://education.veritaspathways.co.uk/location/"
+                  >Location</a
+                >
+                <a href="https://education.veritaspathways.co.uk/contact/"
+                  >Contact Us</a
+                >
+              </div>
+            </div>
+            <div class="wp-mobile-menu-item">
+              <a
+                href="https://education.veritaspathways.co.uk/our-courses/"
+                class="wp-mobile-main-link"
+                data-menu="courses"
+              >
+                <span>Our Courses</span>
+                <span class="wp-mobile-arrow"
+                  ><i class="fa-solid fa-angle-down"></i
+                ></span>
+              </a>
+              <div class="wp-mobile-submenu" id="wp-mobile-courses">
+                <a
+                  href="https://education.veritaspathways.co.uk/medical-fundation-programme"
+                  >Medical Foundation Programme</a
+                >
+                <a
+                  href="https://education.veritaspathways.co.uk/foundation-in-business-management/"
+                  >Foundation in Business Management</a
+                >
+                <a
+                  href="https://education.veritaspathways.co.uk/foundation-programme-in-social-sciences"
+                  >Foundation Programme in Social Sciences</a
+                >
+                <a
+                  href="https://education.veritaspathways.co.uk/foundation-programme-in-engineering"
+                  >Foundation Programme in Engineering</a
+                >
+                <a
+                  href="https://education.veritaspathways.co.uk/foundation-in-computer-science"
+                  >Foundation in Computer Science</a
+                >
+                <a
+                  href="https://education.veritaspathways.co.uk/pre-masters-postgraduate-diploma-programmes"
+                  >Pre-masters & Postgraduate Diploma Programmes</a
+                >
+                <a
+                  href="https://education.veritaspathways.co.uk/foundation-level-3-diploma"
+                  >Foundation Level-3 Diploma</a
+                >
+                <a
+                  href="https://education.veritaspathways.co.uk/english-language-programmes"
+                  >English Language Programmes</a
+                >
+              </div>
+            </div>
+            <div class="wp-mobile-menu-item">
+              <a
+                href="https://education.veritaspathways.co.uk/application-process"
+                class="wp-mobile-main-link"
+                data-menu="application_process"
+              >
+                <span>Application Process</span>
+                <span class="wp-mobile-arrow"
+                  ><i class="fa-solid fa-angle-down"></i
+                ></span>
+              </a>
+              <div class="wp-mobile-submenu" id="wp-mobile-application_process">
+                <a
+                  href="https://education.veritaspathways.co.uk/application-process"
+                  >Application Process</a
+                >
+                <a
+                  href="https://education.veritaspathways.co.uk/application-process#your-university-journey"
+                  >Your University Journey</a
+                >
+                <a
+                  href="https://education.veritaspathways.co.uk/application-process#all-in-one-place"
+                  >All in One Place</a
+                >
+                <a
+                  href="https://education.veritaspathways.co.uk/application-process#entry-requirment"
+                  >Entry Requirment</a
+                >
+              </div>
+            </div>
+            <div class="wp-mobile-menu-item">
+              <a
+                href="https://education.veritaspathways.co.uk/application-from/"
+                class="wp-mobile-main-link"
+                data-menu="application_form"
+              >
+                <span>Application Form</span>
+              </a>
+              <div class="wp-mobile-submenu" id="wp-mobile-application_form">
+                <!-- No submenu items for Application Form -->
+              </div>
+            </div>
+            <div class="wp-mobile-menu-item">
+              <a
+                href="https://education.veritaspathways.co.uk/faq/"
+                class="wp-mobile-main-link"
+                data-menu="faq"
+              >
+                <span>FAQ</span>
+              </a>
+              <div class="wp-mobile-submenu" id="wp-mobile-faq">
+                <!-- No submenu items for FAQ -->
+              </div>
+            </div>
+            <div class="wp-mobile-menu-item">
+              <a
+                href="https://education.veritaspathways.co.uk/contact/"
+                class="wp-mobile-main-link"
+                data-menu="contact"
+              >
+                <span>Contact Us</span>
+              </a>
+              <div class="wp-mobile-submenu" id="wp-mobile-contact">
+                <!-- No submenu items for Contact Us -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="wp-bottom-links">
+          <span
+            ><a href="https://education.veritaspathways.co.uk/privacy-policy/"
+              >Privacy & Policy</a
+            ></span
+          >
+          <span
+            ><a href="https://education.veritaspathways.co.uk/terms-of-use/"
+              >Terms Of Use</a
+            ></span
+          >
+          <span
+            ><a href="https://education.veritaspathways.co.uk/cookies/"
+              >Cookies</a
+            ></span
+          >
+          <span class="wp-desktop-only"
+            ><a href="https://education.veritaspathways.co.uk/accessibility/"
+              >Accessibility</a
+            ></span
+          >
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        // Submenu data for desktop and mobile
+        const wpSubmenuData = {
+          about: [
+            {
+              text: "About Us",
+              url: "https://education.veritaspathways.co.uk/about-us/",
+            },
+            {
+              text: "Vision & Mission",
+              url: "https://education.veritaspathways.co.uk/vision-mission",
+            },
+            {
+              text: "Why Veritas Pathways",
+              url: "https://education.veritaspathways.co.uk#why-veritas-pathways",
+            },
+            {
+              text: "Location",
+              url: "https://education.veritaspathways.co.uk/location/",
+            },
+            {
+              text: "Contact Us",
+              url: "https://education.veritaspathways.co.uk/contact/",
+            },
+          ],
+          courses: [
+            {
+              text: "Medical Foundation Programme",
+              url: "https://education.veritaspathways.co.uk/medical-fundation-programme",
+            },
+            {
+              text: "Foundation in Business Management",
+              url: "https://education.veritaspathways.co.uk/foundation-in-business-management/",
+            },
+            {
+              text: "Foundation Programme in Social Sciences",
+              url: "https://education.veritaspathways.co.uk/foundation-programme-in-social-sciences",
+            },
+            {
+              text: "Foundation Programme in Engineering",
+              url: "https://education.veritaspathways.co.uk/foundation-programme-in-engineering",
+            },
+            {
+              text: "Foundation in Computer Science",
+              url: "https://education.veritaspathways.co.uk/foundation-in-computer-science",
+            },
+            {
+              text: "Pre-masters & Postgraduate Diploma Programmes",
+              url: "https://education.veritaspathways.co.uk/pre-masters-postgraduate-diploma-programmes",
+            },
+            {
+              text: "Foundation Level-3 Diploma",
+              url: "https://education.veritaspathways.co.uk/foundation-level-3-diploma",
+            },
+            {
+              text: "English Language Programmes",
+              url: "https://education.veritaspathways.co.uk/english-language-programmes",
+            },
+          ],
+          application_process: [
+            {
+              text: "Application Process",
+              url: "https://education.veritaspathways.co.uk/application-process",
+            },
+            {
+              text: "Your University Journey",
+              url: "https://education.veritaspathways.co.uk/application-process#your-university-journey",
+            },
+            {
+              text: "All in One Place",
+              url: "https://education.veritaspathways.co.uk/application-process#all-in-one-place",
+            },
+            {
+              text: "Entry Requirment",
+              url: "https://education.veritaspathways.co.uk/application-process#entry-requirment",
+            },
+          ],
+          application_form: [], // Empty array means this menu item will redirect directly
+          contact: [], // Empty array means this menu item will redirect directly
+          faq: [], // Empty array means this menu item will redirect directly
+        };
+
+        // Elements
+        const menuTrigger = document.getElementById("wpMenuTrigger");
+        const menuOverlay = document.getElementById("wpMenuOverlay");
+        const closeBtn = document.getElementById("wpCloseBtn");
+        const desktopMenuItems = document.querySelectorAll(".wp-menu-item");
+        const mobileMenuItems = document.querySelectorAll(
+          ".wp-mobile-main-link"
+        );
+        const submenuContainer = document.getElementById("wpSubmenuContainer");
+        const headerLogo = document.querySelector(".wp-header-logo");
+
+        // Check if mobile
+        function isMobile() {
+          return window.innerWidth <= 768;
+        }
+
+        // Show desktop submenu
+        function showSubmenu(menuKey) {
+          const items = wpSubmenuData[menuKey] || [];
+          submenuContainer.innerHTML = ""; // Clear previous items
+          // Only show submenu if there are items
+          if (items.length > 0) {
+            items.forEach((item) => {
+              const link = document.createElement("a");
+              link.href = item.url;
+              link.className = "wp-submenu-link";
+              link.textContent = item.text;
+              link.addEventListener("click", closeMenu); // Close menu on submenu link click
+              submenuContainer.appendChild(link);
+            });
+          }
+        }
+
+        // Open menu
+        function openMenu() {
+          menuOverlay.classList.add("active");
+          document.body.style.overflow = "hidden";
+          // Show default submenu on desktop
+          if (!isMobile()) {
+            // Find the currently active desktop menu item or default to 'about'
+            const activeItem = document.querySelector(".wp-menu-item.active");
+            const defaultMenuKey = activeItem ? activeItem.dataset.menu : "about";
+            showSubmenu(defaultMenuKey);
+          }
+        }
+
+        // Close menu
+        function closeMenu() {
+          menuOverlay.classList.remove("active");
+          document.body.style.overflow = "";
+          // Reset mobile submenu state
+          document.querySelectorAll(".wp-mobile-menu-item").forEach(item => {
+            item.classList.remove("active");
+            const submenu = item.querySelector(".wp-mobile-submenu");
+            if (submenu) {
+              submenu.classList.remove("active");
+            }
+          });
+        }
+
+        // Handle scroll to hide/show header logo
+        window.addEventListener("scroll", function () {
+          const currentScrollPosition = window.pageYOffset;
+          const documentHeight = document.documentElement.scrollHeight;
+          const windowHeight = window.innerHeight;
+          const scrollBottom = currentScrollPosition + windowHeight;
+          const threshold = 100; // Pixels to scroll down before hiding logo
+          const bottomThreshold = 10; // Pixels from bottom to show logo again
+
+          const scrolledDownEnough = currentScrollPosition > threshold;
+          const atBottom = scrollBottom >= documentHeight - bottomThreshold;
+
+          if (scrolledDownEnough && !atBottom) {
+            headerLogo.classList.add("hidden");
+          } else {
+            headerLogo.classList.remove("hidden");
+          }
+        });
+
+        // Desktop menu item click handler
+        function handleDesktopMenuClick(menuItem) {
+          const menuKey = menuItem.dataset.menu;
+          const items = wpSubmenuData[menuKey] || [];
+          // If no submenu items, redirect to the main link and close menu
+          if (items.length === 0) {
+            window.location.href = menuItem.href;
+            closeMenu(); // Close menu when a direct link is clicked
+            return;
+          }
+          desktopMenuItems.forEach((item) => item.classList.remove("active"));
+          menuItem.classList.add("active");
+          showSubmenu(menuKey);
+        }
+
+        // Mobile menu item click handler
+        function handleMobileMenuClick(e, menuItem) {
+          const menuKey = menuItem.dataset.menu;
+          const items = wpSubmenuData[menuKey] || [];
+          const parentItem = menuItem.closest(".wp-mobile-menu-item");
+          const submenu = parentItem.querySelector(`#wp-mobile-${menuKey}`);
+
+          // If no submenu items, let the link work normally and close menu
+          if (items.length === 0) {
+            closeMenu(); // Close menu when a direct link is clicked
+            return;
+          }
+
+          // Otherwise, prevent default and toggle submenu
+          e.preventDefault();
+          if (submenu) {
+            const isActive = parentItem.classList.contains("active");
+            // Close all other submenus
+            document
+              .querySelectorAll(".wp-mobile-menu-item")
+              .forEach((item) => {
+                if (item !== parentItem) {
+                  item.classList.remove("active");
+                  const otherSubmenu = item.querySelector(".wp-mobile-submenu");
+                  if (otherSubmenu) {
+                    otherSubmenu.classList.remove("active");
+                  }
+                }
+              });
+            // Toggle current submenu
+            if (isActive) {
+              parentItem.classList.remove("active");
+              submenu.classList.remove("active");
+            } else {
+              parentItem.classList.add("active");
+              submenu.classList.add("active");
+            }
+          }
+        }
+
+        // Event listeners
+        if (menuTrigger) {
+          menuTrigger.addEventListener("click", openMenu);
+        }
+        if (closeBtn) {
+          closeBtn.addEventListener("click", closeMenu);
+        }
+
+        // Desktop menu items
+        desktopMenuItems.forEach((item) => {
+          item.addEventListener("click", (e) => {
+            e.preventDefault(); // Prevent default navigation initially
+            handleDesktopMenuClick(item);
+          });
+        });
+
+        // Mobile menu items
+        mobileMenuItems.forEach((item) => {
+          item.addEventListener("click", (e) => {
+            handleMobileMenuClick(e, item);
+          });
+        });
+
+        // Close on escape key
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && menuOverlay.classList.contains("active")) {
+            closeMenu();
+          }
+        });
+
+        // Close when clicking outside the menu content
+        if (menuOverlay) {
+          menuOverlay.addEventListener("click", (e) => {
+            // Check if the click target is the overlay itself, not its children
+            if (e.target === menuOverlay) {
+              closeMenu();
+            }
+          });
+        }
+
+        // Handle window resize
+        window.addEventListener("resize", () => {
+          if (menuOverlay.classList.contains("active")) {
+            if (!isMobile()) {
+              // On desktop, show the submenu for the active menu item
+              const activeItem = document.querySelector(".wp-menu-item.active");
+              if (activeItem) {
+                showSubmenu(activeItem.dataset.menu);
+              }
+            } else {
+              // On mobile, ensure desktop submenu is cleared if it was active
+              submenuContainer.innerHTML = "";
+            }
+          }
+        });
+
+        // Initialize with default submenu (desktop only)
+        if (!isMobile()) {
+          showSubmenu("about");
+        }
+      })();
+    </script>
+  </body>
+</html>

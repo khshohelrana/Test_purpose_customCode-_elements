@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --Dark-11: #1d1d1d;
+      --Dark-20: #333;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f9fa;
+      overflow-x: hidden;
+    }
+
+    .site-wrapper {
+      padding: 20px;
+      width: 100%;
+      background-color: #f8f9fa;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carousel-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      padding: 10px 0;
+    }
+
+    .carousel-container::before,
+    .carousel-container::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 80px;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .carousel-container::before {
+      left: 0;
+      background: linear-gradient(to right, #f8f9fa 0%, transparent 100%);
+    }
+
+    .carousel-container::after {
+      right: 0;
+      background: linear-gradient(to left, #f8f9fa 0%, transparent 100%);
+    }
+
+    .carousel-track {
+      display: flex;
+      animation: scroll 120s linear infinite;
+      width: fit-content;
+    }
+
+    .carousel-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes scroll {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .testimonial-card {
+      min-width: 380px;
+      max-width: 380px;
+      background: white;
+      border-radius: 12px;
+      padding: 32px;
+      margin: 0 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .quote-icon {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 32px;
+      color: #7dd3fc;
+      font-weight: bold;
+    }
+
+    .profile-section {
+      display: flex;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .profile-image23 {
+      width: 60px;
+      height: 60px;
+      border-radius: 100%;
+      object-fit: cover;
+      margin-right: 16px;
+    }
+
+    .profile-info h3 {
+      color: var(--Dark-11);
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .stars {
+      display: flex;
+      gap: 3px;
+    }
+
+    .star {
+      color: #fbbf24;
+      font-size: 18px;
+    }
+
+    .divider-line {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, #e5e7eb 20%, #e5e7eb 80%, transparent 100%);
+      margin: 24px 0;
+    }
+
+    .testimonial-text {
+      color: var(--Dark-20);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+    .profile-info h3 {
+        font-size: 18px;
+         font-weight: 500;
+      }
+
+    @media (max-width: 768px) {
+      .testimonial-card {
+        min-width: 320px;
+        max-width: 320px;
+        margin: 0 15px;
+        padding: 24px;
+      }
+
+      .profile-info h3 {
+        font-size: 18px;
+      }
+
+      .testimonial-text {
+        font-size: 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .testimonial-card {
+        min-width: 280px;
+        max-width: 280px;
+        margin: 0 10px;
+        padding: 20px;
+      }
+
+      .profile-info h3 {
+        font-size: 18px;
+      }
+
+      .testimonial-text {
+        font-size: 14px;
+      }
+
+      .profile-image23 {
+        width: 50px;
+        height: 50px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="site-wrapper">
+    <div class="page-wrapper">
+      <div class="carousel-container">
+        <div class="carousel-track" id="carouselTrack">
+          <!-- COPY/PASTE your testimonial-card blocks here. -->
+          <!-- Be sure to duplicate them for seamless infinite effect -->
+          <!-- Example (shortened for space): -->
+          <div class="testimonial-card">
+            <div class="quote-icon">"</div>
+            <div class="profile-section">
+              <img src="https://storage.googleapis.com/msgsndr/vSUtghsI3JLEDaE9ZQA7/media/681763d69ee4f57e4f7cea95.svg"
+                alt="Emma Johnson" class="profile-image23" />
+              <div class="profile-info">
+                <h3>Emma Johnson</h3>
+                <div class="stars">
+                  <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                    class="star">★</span><span class="star">★</span>
+                </div>
+              </div>
+            </div>
+            <div class="divider-line"></div>
+            <p class="testimonial-text">Thanks to Veritas, I got into the engineering programme I dreamed of. Their step-by-step support made my application stress-free.</p>
+          </div>
+
+           <div class="testimonial-card">
+            <div class="quote-icon">"</div>
+            <div class="profile-section">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face"
+                alt="John Doe" class="profile-image23" />
+              <div class="profile-info">
+                <h3>John Doe</h3>
+                <div class="stars">
+                  <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                    class="star">★</span><span class="star">★</span>
+                </div>
+              </div>
+            </div>
+            <div class="divider-line"></div>
+            <p class="testimonial-text">The foundation course in Business Management was exactly what I
+                            needed.
+                            It
+                            prepared me academically.</p>
+          </div>
+           <div class="testimonial-card">
+            <div class="quote-icon">"</div>
+            <div class="profile-section">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face"
+                alt="Emily Johnson" class="profile-image23" />
+              <div class="profile-info">
+                <h3>Emily Johnson</h3>
+                <div class="stars">
+                  <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                    class="star">★</span><span class="star">★</span>
+                </div>
+              </div>
+            </div>
+            <div class="divider-line"></div>
+            <p class="testimonial-text">The mock interviews and personal statement workshops were so
+                            helpful. I
+                            felt
+                            confident throughout the entire process.</p>
+          </div>
+           <div class="testimonial-card">
+            <div class="quote-icon">"</div>
+            <div class="profile-section">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face"
+                alt="Michael Smith" class="profile-image23" />
+              <div class="profile-info">
+                <h3>Michael Smith</h3>
+                <div class="stars">
+                  <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                    class="star">★</span><span class="star">★</span>
+                </div>
+              </div>
+            </div>
+            <div class="divider-line"></div>
+            <p class="testimonial-text">Outstanding service! The personalized guidance helped me secure
+                            admission to
+                            my top choice university. Highly recommended!</p>
+          </div>
+           <div class="testimonial-card">
+            <div class="quote-icon">"</div>
+            <div class="profile-section">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face"
+                alt="Sarah Wilson" class="profile-image23" />
+              <div class="profile-info">
+                <h3>Sarah Wilson</h3>
+                <div class="stars">
+                  <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                    class="star">★</span><span class="star">★</span>
+                </div>
+              </div>
+            </div>
+            <div class="divider-line"></div>
+            <p class="testimonial-text">The team's expertise in scholarship applications was invaluable. I
+                            received
+                            full funding for my master's degree!</p>
+          </div>
+           <div class="testimonial-card">
+            <div class="quote-icon">"</div>
+            <div class="profile-section">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face"
+                alt="David Brown" class="profile-image23" />
+              <div class="profile-info">
+                <h3>David Brown</h3>
+                <div class="stars">
+                  <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                    class="star">★</span><span class="star">★</span>
+                </div>
+              </div>
+            </div>
+            <div class="divider-line"></div>
+            <p class="testimonial-text">Professional, reliable, and results-driven. They transformed my
+                            application
+                            from average to exceptional. Thank you!</p>
+                            </div>
+         
+          <!-- Duplicate cards for seamless loop -->
+          <!-- More .testimonial-card ... -->
+
+            <div class="testimonial-card">
+            <div class="quote-icon">"</div>
+            <div class="profile-section">
+              <img src="https://hn49je4ukt.wpdns.site/wp-content/uploads/2025/07/Marina-Toton.png"
+                alt="Marina Toton" class="profile-image23" />
+              <div class="profile-info">
+                <h3>Marina Toton</h3>
+                <div class="stars">
+                  <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                    class="star">★</span><span class="star">★</span>
+                </div>
+              </div>
+            </div>
+            <div class="divider-line"></div>
+            <p class="testimonial-text">It's very reliable. Especially Mr. Thomas Reed helped me throught my journy. He was always 
+there to reply me back. So grateful and highly recommend them.</p>
+          </div>
+
+           <div class="testimonial-card">
+            <div class="quote-icon">"</div>
+            <div class="profile-section">
+              <img src="https://hn49je4ukt.wpdns.site/wp-content/uploads/2025/07/Andra-Chiru.png"
+                alt="Andra Chiru" class="profile-image23" />
+              <div class="profile-info">
+                <h3>Andra Chiru</h3>
+                <div class="stars">
+                  <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                    class="star">★</span><span class="star">★</span>
+                </div>
+              </div>
+            </div>
+            <div class="divider-line"></div>
+            <p class="testimonial-text">They are very professional and extremely helpful in every situation, from the preparation process before admission to your chosen educational institution through the entire journey of the program.</p>
+          </div>
+           <div class="testimonial-card">
+            <div class="quote-icon">"</div>
+            <div class="profile-section">
+              <img src="https://hn49je4ukt.wpdns.site/wp-content/uploads/2025/07/Alen-Manolov.png"
+                alt="Alen-Manolov" class="profile-image23" />
+              <div class="profile-info">
+                <h3>Alen-Manolov</h3>
+                <div class="stars">
+                  <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                    class="star">★</span><span class="star">★</span>
+                </div>
+              </div>
+            </div>
+            <div class="divider-line"></div>
+            <p class="testimonial-text">I had a great experience with Mr. Peter Evans and Mr. John Adewale. Their guidance and support with  language skills were outstanding. I confidently recommend them and thank the whole team for helping us move toward a brighter future.</p>
+          </div>
+           <div class="testimonial-card">
+            <div class="quote-icon">"</div>
+            <div class="profile-section">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face"
+                alt="Michael Smith" class="profile-image23" />
+              <div class="profile-info">
+                <h3>Michael Smith</h3>
+                <div class="stars">
+                  <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                    class="star">★</span><span class="star">★</span>
+                </div>
+              </div>
+            </div>
+            <div class="divider-line"></div>
+            <p class="testimonial-text">Outstanding service! The personalized guidance helped me secure
+                            admission to
+                            my top choice university. Highly recommended!</p>
+          </div>
+           <div class="testimonial-card">
+            <div class="quote-icon">"</div>
+            <div class="profile-section">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face"
+                alt="Sarah Wilson" class="profile-image23" />
+              <div class="profile-info">
+                <h3>Sarah Wilson</h3>
+                <div class="stars">
+                  <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                    class="star">★</span><span class="star">★</span>
+                </div>
+              </div>
+            </div>
+            <div class="divider-line"></div>
+            <p class="testimonial-text">The team's expertise in scholarship applications was invaluable. I
+                            received
+                            full funding for my master's degree!</p>
+          </div>
+           <div class="testimonial-card">
+            <div class="quote-icon">"</div>
+            <div class="profile-section">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face"
+                alt="David Brown" class="profile-image23" />
+              <div class="profile-info">
+                <h3>David Brown</h3>
+                <div class="stars">
+                  <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                    class="star">★</span><span class="star">★</span>
+                </div>
+              </div>
+            </div>
+            <div class="divider-line"></div>
+            <p class="testimonial-text">Professional, reliable, and results-driven. They transformed my
+                            application
+                            from average to exceptional. Thank you!</p>
+                            </div>
+          
+          
+
+                            
+      </div>
+    </div>
+  </div>
+ </div>
+
+
+   
+  
+         
+  <script>
+    const carouselTrack = document.getElementById("carouselTrack");
+
+    carouselTrack.addEventListener("mouseenter", () => {
+      carouselTrack.style.animationPlayState = "paused";
+    });
+
+    carouselTrack.addEventListener("mouseleave", () => {
+      carouselTrack.style.animationPlayState = "running";
+    });
+
+    let startX = 0;
+    let isDragging = false;
+
+    carouselTrack.addEventListener("touchstart", (e) => {
+      startX = e.touches[0].clientX;
+      isDragging = true;
+      carouselTrack.style.animationPlayState = "paused";
+    });
+
+    carouselTrack.addEventListener("touchend", () => {
+      isDragging = false;
+      carouselTrack.style.animationPlayState = "running";
+    });
+  </script>
+</body>
+
+</html>

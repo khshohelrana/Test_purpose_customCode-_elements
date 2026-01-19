@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Testimonials - Infinite Carousel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            overflow-x: hidden;
+        }
+
+        .testimonial-section {
+            padding: 0;
+            width: 100vw;
+            margin: 0 auto;
+        }
+
+.profile-image {
+    width: 60px !important;
+    height: 60px !important;
+    min-width: 60px !important;
+    min-height: 60px !important;
+    border-radius: 50%;  /* Makes it perfectly round */
+    object-fit: cover;   /* Ensures the image fills the circle without distortion */
+    border: 3px solid #f0f0f0;
+}
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            width: max-content;
+            animation: scroll 40s linear infinite;
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .carousel-track:hover {
+            animation-play-state: paused;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            width: 350px;
+            min-width: 350px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            border: 1px solid #f0f0f0;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Quote mark positioned at the top right */
+        .quote-mark {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2.5rem;
+            color: #e0e0e0;
+            font-family: serif;
+            line-height: 1;
+            z-index: 1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-image {
+           width: 60px !important;
+    height: 60px !important;
+    min-width: 60px !important;
+    min-height: 60px !important;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #f0f0f0;
+        }
+
+        .customer-info h3 {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .stars {
+            display: flex;
+            gap: 2px;
+        }
+
+        .star {
+            color: #ffd700;
+            font-size: 16px;
+        }
+
+        .testimonial-text {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Second row with reverse animation */
+        .carousel-track.reverse {
+            animation: scroll-reverse 35s linear infinite;
+            margin-top: 20px;
+        }
+
+        .carousel-track.reverse:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes scroll-reverse {
+            0% {
+                transform: translateX(-50%);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .testimonial-card {
+                width: 280px;
+                min-width: 280px;
+                padding: 20px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .testimonial-section {
+                padding: 40px 0;
+            }
+
+            .carousel-track {
+                gap: 20px;
+            }
+
+            .profile-image {
+                width: 50px;
+                height: 50px;
+            }
+
+            .customer-info h3 {
+                font-size: 1rem;
+            }
+
+            .testimonial-text {
+                font-size: 0.9rem;
+            }
+
+            .quote-mark {
+                font-size: 2rem;
+                top: 12px;
+                right: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .testimonial-card {
+                width: 250px;
+                min-width: 250px;
+                padding: 15px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .carousel-track {
+                gap: 15px;
+            }
+
+            .quote-mark {
+                font-size: 1.8rem;
+                top: 10px;
+                right: 12px;
+            }
+        }
+
+        /* Additional styling for better visual appeal */
+        .testimonial-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .carousel-container {
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+</head>
+
+<body>
+  <section class="testimonial-section">
+    <div class="carousel-container">
+        <!-- First Row -->
+        <div class="carousel-track" id="track1">
+            <div class="testimonial-card">
+                <div class="quote-mark">"</div>
+                <div class="card-header">
+                    <img src="https://renownedfinishing.ca/wp-content/uploads/2025/08/portrait-man-mountains-against-sky-1048944-29117515.jpg" alt="Chantal Bouchard" class="profile-image">
+                    <div class="customer-info">
+                        <h3>Chantal Bouchard</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <div class="testimonial-text">
+                    Our family dining table, treasured for 40 years, was restored and returned on a snowy February morning—bringing back Sunday dinner memories and even tears.
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="quote-mark">"</div>
+                <div class="card-header">
+                    <img src="https://renownedfinishing.ca/wp-content/uploads/2025/08/Image-18.png" alt="Tyler McAllister" class="profile-image">
+                    <div class="customer-info">
+                        <h3>Tyler McAllister</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <div class="testimonial-text">
+                    They took my dad’s old oak cabinet from our cottage up in Muskoka. It came back looking like the
+                    day he built it. My mom cried when she saw it—worth every penny.
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="quote-mark">"</div>
+                <div class="card-header">
+                    <img src="https://renownedfinishing.ca/wp-content/uploads/2025/08/Image-22.png" alt="Madison Leclerc" class="profile-image">
+                    <div class="customer-info">
+                        <h3>Madison Leclerc</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <div class="testimonial-text">
+                    My cedar dresser was scratched and fading, but it holds my father’s war medals, so it means the
+                    world to me. They treated it with such care—it’s beautiful again.
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="quote-mark">"</div>
+                <div class="card-header">
+                    <img src="https://renownedfinishing.ca/wp-content/uploads/2025/08/portrait-smiling-young-woman-against-trees-1048944-20719384.jpg" alt="Amelia Morin" class="profile-image">
+                    <div class="customer-info">
+                        <h3>Amelia Morin</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <div class="testimonial-text">
+                    From the first phone call, I felt like I was talking to neighbours, not just a business. My maple
+                    coffee table now shines, and every time I look at it, I smile.
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="quote-mark">"</div>
+                <div class="card-header">
+                    <img src="https://renownedfinishing.ca/wp-content/uploads/2025/08/happy-teen-resting-outdoors-23-2147562401.jpg" alt="Ethan Gagnon" class="profile-image">
+                    <div class="customer-info">
+                        <h3>Ethan Gagnon</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <div class="testimonial-text">
+                    Our pine bookshelf travelled with us through three moves across Ontario. Now, it looks even better
+                    than when we bought it. Feels like home again.
+                </div>
+            </div>
+        </div>
+
+        <!-- Second Row -->
+        <div class="carousel-track reverse" id="track2">
+            <div class="testimonial-card">
+                <div class="quote-mark">"</div>
+                <div class="card-header">
+                    <img src="https://renownedfinishing.ca/wp-content/uploads/2025/08/cheerful-woman-taking-selfie-forest.jpg" alt="Isabelle Pelletier" class="profile-image">
+                    <div class="customer-info">
+                        <h3>Isabelle Pelletier</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <div class="testimonial-text">
+                    The process was so smooth and kind. They handled my late aunt’s vanity with respect, and when I saw
+                    it, it was like she was still here. That’s priceless.
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="quote-mark">"</div>
+                <div class="card-header">
+                    <img src="https://renownedfinishing.ca/wp-content/uploads/2025/08/family-enjoying-trip-their-holidays-scaled.jpg" alt="Natalie Fraser" class="profile-image">
+                    <div class="customer-info">
+                        <h3>Natalie Fraser</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <div class="testimonial-text">
+                    My antique desk belonged to my grandfather, a teacher in Nova Scotia. They kept every bit of its
+                    character, but now it’s strong enough to pass down to my kids.
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="quote-mark">"</div>
+                <div class="card-header">
+                    <img src="https://renownedfinishing.ca/wp-content/uploads/2025/08/portrait-young-woman-1048944-13739911.jpg" alt="Jenna Cameron" class="profile-image">
+                    <div class="customer-info">
+                        <h3>Jenna Cameron</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <div class="testimonial-text">
+                    My kitchen cabinets were falling apart. Now, they’re sturdy, smooth, and make me want to cook more
+                    just to spend time in there. Feels fresh and new.
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="quote-mark">"</div>
+                <div class="card-header">
+                    <img src="https://renownedfinishing.ca/wp-content/uploads/2025/08/teenage-girl-taking-selfie-city-walking-through-city_169016-66500.jpg" alt="Ava MacKenzie" class="profile-image">
+                    <div class="customer-info">
+                        <h3>Ava MacKenzie</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <div class="testimonial-text">
+                    Moving downtown meant downsizing, but I couldn’t part with my old armoire. They made it fit, look
+                    gorgeous, and now it’s the heart of our living room.
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="quote-mark">"</div>
+                <div class="card-header">
+                    <img src="https://renownedfinishing.ca/wp-content/uploads/2025/08/image-19.png" alt="Jacob Patel" class="profile-image">
+                    <div class="customer-info">
+                        <h3>Jacob Patel</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <div class="testimonial-text">
+                    Our family gathers around the dining table every holiday. Thanks to their work, it’s stronger,
+                    warmer, and more beautiful than ever. That means everything to us.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <script>
+        // Duplicate testimonials for seamless infinite scroll
+        function duplicateTestimonials() {
+            const tracks = document.querySelectorAll('.carousel-track');
+
+            tracks.forEach(track => {
+                const cards = track.querySelectorAll('.testimonial-card');
+                cards.forEach(card => {
+                    const clone = card.cloneNode(true);
+                    track.appendChild(clone);
+                });
+            });
+        }
+
+        // Initialize the carousel
+        document.addEventListener('DOMContentLoaded', function () {
+            duplicateTestimonials();
+
+            // Add intersection observer for performance
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.carousel-track').forEach(track => {
+                observer.observe(track);
+            });
+        });
+
+        // Pause animation on hover for better UX
+        document.querySelectorAll('.testimonial-card').forEach(card => {
+            card.addEventListener('mouseenter', function () {
+                this.closest('.carousel-track').style.animationPlayState = 'paused';
+            });
+
+            card.addEventListener('mouseleave', function () {
+                this.closest('.carousel-track').style.animationPlayState = 'running';
+            });
+        });
+
+        // Handle reduced motion preference
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.querySelectorAll('.carousel-track').forEach(track => {
+                track.style.animation = 'none';
+            });
+        }
+    </script>
+</body>
+
+</html>

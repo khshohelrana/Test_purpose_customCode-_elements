@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Testimonials - Infinite Carousel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            overflow-x: hidden;
+        }
+
+        .testimonial-section {
+            padding: 0;
+            width: 100vw;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            width: max-content;
+            animation: scroll 40s linear infinite;
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .carousel-track:hover {
+            animation-play-state: paused;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            width: 350px;
+            min-width: 350px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            border: 1px solid #f0f0f0;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Quote mark positioned at the top right */
+        .quote-mark {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2.5rem;
+            color: #e0e0e0;
+            font-family: serif;
+            line-height: 1;
+            z-index: 1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 3px solid #f0f0f0;
+        }
+
+        .customer-info h3 {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .stars {
+            display: flex;
+            gap: 2px;
+        }
+
+        .star {
+            color: #ffd700;
+            font-size: 16px;
+        }
+
+        .testimonial-text {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Second row with reverse animation */
+        .carousel-track.reverse {
+            animation: scroll-reverse 35s linear infinite;
+            margin-top: 20px;
+        }
+
+        .carousel-track.reverse:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes scroll-reverse {
+            0% {
+                transform: translateX(-50%);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .testimonial-card {
+                width: 280px;
+                min-width: 280px;
+                padding: 20px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .testimonial-section {
+                padding: 40px 0;
+            }
+
+            .carousel-track {
+                gap: 20px;
+            }
+
+            .profile-image {
+                width: 50px;
+                height: 50px;
+            }
+
+            .customer-info h3 {
+                font-size: 1rem;
+            }
+
+            .testimonial-text {
+                font-size: 0.9rem;
+            }
+
+            .quote-mark {
+                font-size: 2rem;
+                top: 12px;
+                right: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .testimonial-card {
+                width: 250px;
+                min-width: 250px;
+                padding: 15px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .carousel-track {
+                gap: 15px;
+            }
+
+            .quote-mark {
+                font-size: 1.8rem;
+                top: 10px;
+                right: 12px;
+            }
+        }
+
+        /* Additional styling for better visual appeal */
+        .testimonial-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .carousel-container {
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+</head>
+
+<body>
+    <section class="testimonial-section">
+        <div class="carousel-container">
+            <!-- First Row -->
+            <div class="carousel-track" id="track1">
+                <!-- Original testimonials -->
+                <div class="testimonial-card">
+                    <div class="quote-mark">"</div>
+                    <div class="card-header">
+                        <img src="https://i.postimg.cc/Pfw6hTSb/Image-16.png" alt="Emma Johnson" class="profile-image">
+                        <div class="customer-info">
+                            <h3>Emma Johnson</h3>
+                            <div class="stars">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        My dining table looks brand new again! The craftsmanship and care taken exceeded all my
+                        expectations. Highly recommend their restoration services.
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="quote-mark">"</div>
+                    <div class="card-header">
+                        <img src="https://i.postimg.cc/Y9k1HB0R/Image-18.png" alt="John Doe" class="profile-image">
+                        <div class="customer-info">
+                            <h3>John Doe</h3>
+                            <div class="stars">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        Outstanding service! They picked up, refinished, and delivered my cabinet flawlessly. So happy
+                        with the final result and attention to detail.
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="quote-mark">"</div>
+                    <div class="card-header">
+                        <img src="https://i.postimg.cc/x8Vj79dj/Image-22.png" alt="Emily Johnson"
+                            class="profile-image">
+                        <div class="customer-info">
+                            <h3>Emily Johnson</h3>
+                            <div class="stars">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        Beautiful work. Renovated finishing restored my grandmother's dresser with incredible attention
+                        to detail. Highly recommend their expertise.
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="quote-mark">"</div>
+                    <div class="card-header">
+                        <img src="https://storage.googleapis.com/msgsndr/VrTTgjMoHCZk4jeKOm9F/media/681b35fb6da84922f1d19041.svg" alt="Michael Smith"
+                            class="profile-image">
+                        <div class="customer-info">
+                            <h3>Erika S</h3>
+                            <div class="stars">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        Very professional team with excellent communication skills. They transformed my old furniture
+                        into stunning pieces that look brand new.
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="quote-mark">"</div>
+                    <div class="card-header">
+                        <img src="https://i.postimg.cc/WzdKMZVh/Image-21.png" alt="Laura Martinez"
+                            class="profile-image">
+                        <div class="customer-info">
+                            <h3>Laura Martinez</h3>
+                            <div class="stars">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        I never expected such a dramatic difference. Their team is incredibly skilled and respectful of
+                        sentimental pieces. Amazing results!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Second Row (Reverse Direction) -->
+            <div class="carousel-track reverse" id="track2">
+                <div class="testimonial-card">
+                    <div class="quote-mark">"</div>
+                    <div class="card-header">
+                        <img src="https://i.postimg.cc/Pfw6hTSb/Image-16.png" alt="Olivia Anderson"
+                            class="profile-image">
+                        <div class="customer-info">
+                            <h3>Olivia Anderson</h3>
+                            <div class="stars">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        The entire process was smooth. From consultation to delivery, everything was handled with
+                        professionalism and passion for quality work.
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="quote-mark">"</div>
+                    <div class="card-header">
+                        <img src="https://storage.googleapis.com/msgsndr/VrTTgjMoHCZk4jeKOm9F/media/681b36427618ce06b84a5b22.svg" alt="Robert Wilson"
+                            class="profile-image">
+                        <div class="customer-info">
+                            <h3>Rachel P</h3>
+                            <div class="stars">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        Fantastic results! They brought my antique desk back to life with meticulous attention to
+                        preserving its original character and charm.
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="quote-mark">"</div>
+                    <div class="card-header">
+                        <img src="https://storage.googleapis.com/msgsndr/VrTTgjMoHCZk4jeKOm9F/media/681b349adc69727217ff145e.svg" alt="Sarah Brown" class="profile-image">
+                        <div class="customer-info">
+                            <h3>Sophie L</h3>
+                            <div class="stars">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        Outstanding customer service and remarkable craftsmanship. My kitchen cabinets look absolutely
+                        stunning after their refinishing work.
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="quote-mark">"</div>
+                    <div class="card-header">
+                        <img src="https://storage.googleapis.com/msgsndr/vSUtghsI3JLEDaE9ZQA7/media/681763d69ee4f57e4f7cea95.svg" alt="David Lee" class="profile-image">
+                        <div class="customer-info">
+                            <h3>Jessica M</h3>
+                            <div class="stars">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        They exceeded my expectations in every way. Professional, reliable, and the quality of work is
+                        simply outstanding. Highly recommended!
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="quote-mark">"</div>
+                    <div class="card-header">
+                        <img src="https://i.postimg.cc/BvYBxQCz/image-19.png" alt="Amanda Miller"
+                            class="profile-image">
+                        <div class="customer-info">
+                            <h3>James Taylor</h3>
+                            <div class="stars">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        Incredible transformation of my dining room set. The team's expertise and dedication to quality
+                        is evident in every detail of their work.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Duplicate testimonials for seamless infinite scroll
+        function duplicateTestimonials() {
+            const tracks = document.querySelectorAll('.carousel-track');
+
+            tracks.forEach(track => {
+                const cards = track.querySelectorAll('.testimonial-card');
+                cards.forEach(card => {
+                    const clone = card.cloneNode(true);
+                    track.appendChild(clone);
+                });
+            });
+        }
+
+        // Initialize the carousel
+        document.addEventListener('DOMContentLoaded', function () {
+            duplicateTestimonials();
+
+            // Add intersection observer for performance
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.carousel-track').forEach(track => {
+                observer.observe(track);
+            });
+        });
+
+        // Pause animation on hover for better UX
+        document.querySelectorAll('.testimonial-card').forEach(card => {
+            card.addEventListener('mouseenter', function () {
+                this.closest('.carousel-track').style.animationPlayState = 'paused';
+            });
+
+            card.addEventListener('mouseleave', function () {
+                this.closest('.carousel-track').style.animationPlayState = 'running';
+            });
+        });
+
+        // Handle reduced motion preference
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.querySelectorAll('.carousel-track').forEach(track => {
+                track.style.animation = 'none';
+            });
+        }
+    </script>
+</body>
+
+</html>

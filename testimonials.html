@@ -1,0 +1,301 @@
+<div class="testimonial-slider-container">
+  <div class="testimonial-slider-track" id="testimonialSliderTrack">
+    <!-- Testimonial cards will be added here by JavaScript -->
+  </div>
+</div>
+
+<style>
+.testimonial-slider-container {
+  font-family: 'Poppins', sans-serif;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.testimonial-slider-container::before,
+.testimonial-slider-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 80px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.testimonial-slider-container::before {
+  left: 0;
+  background: linear-gradient(to right, #f8f9fa 0%, transparent 100%);
+}
+
+.testimonial-slider-container::after {
+  right: 0;
+  background: linear-gradient(to left, #f8f9fa 0%, transparent 100%);
+}
+
+.testimonial-slider-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  padding: 10px 0;
+}
+
+.testimonial-card {
+  min-width: 380px;
+  max-width: 380px;
+  background: white;
+  border-radius: 12px;
+  padding: 32px;
+  margin: 0 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.quote-icon {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-size: 32px;
+  color: #7dd3fc;
+  font-weight: bold;
+}
+
+.profile-section {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.profile-image23 {
+  width: 60px;
+  height: 60px;
+  border-radius: 100% !important;
+  object-fit: cover;
+  margin-right: 16px;
+}
+
+.profile-info h3 {
+  color: #333;
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.stars {
+  display: flex;
+  gap: 3px;
+}
+
+.star {
+  color: #fbbf24;
+  font-size: 18px;
+}
+
+.divider-line {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #e5e7eb 20%, #e5e7eb 80%, transparent 100%);
+  margin: 24px 0;
+}
+
+.testimonial-text {
+  color: #666;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .testimonial-card {
+    min-width: 320px;
+    max-width: 320px;
+    margin: 0 15px;
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .testimonial-card {
+    min-width: 280px;
+    max-width: 280px;
+    margin: 0 10px;
+    padding: 20px;
+  }
+  
+  .profile-image23 {
+    width: 50px;
+    height: 50px;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Testimonial data
+  const testimonials = [
+    {
+      image: "https://hn49je4ukt.wpdns.site/wp-content/uploads/2025/07/Marina-Toton.png",
+      name: "Marina Toton",
+      content: "It's very reliable. Especially Mr. Thomas Reed helped me throught my journy. He was always there to reply me back. So grateful and highly recommend them.",
+      stars: 5
+    },
+      {
+      image: "https://hn49je4ukt.wpdns.site/wp-content/uploads/2025/07/Andra-Chiru.png",
+      name: "Andra Chiru",
+      content: "They are very professional and extremely helpful in every situation, from the preparation process before admission to your chosen educational institution through the entire journey of the program.",
+      stars: 5
+    },
+    {
+      image: "https://hn49je4ukt.wpdns.site/wp-content/uploads/2025/07/Alen-Manolov.png",
+      name: "Alen Manolov",
+      content: "I had a great experience with Mr. Peter Evans and Mr. John Adewale. Their guidance and support with  language skills were outstanding. I confidently recommend them and thank the whole team for helping us move toward a brighter future.",
+      stars: 5
+    },
+
+  {
+      image: "https://hn49je4ukt.wpdns.site/wp-content/uploads/2025/07/Veronica-Madan.png",
+      name: "Veronica Madan",
+      content: "Professional, reliable, and results-driven — they transformed my academic performance from average to exceptional. Thank you!",
+      stars: 5
+    },
+    {
+      image: "https://hn49je4ukt.wpdns.site/wp-content/uploads/2025/07/Lavinia-Cociorva.png",
+      name: "Lavinia Cociorva",
+      content: "Veritas Pathways supported me step by step in my academic journey. Their team is helpful, friendly, and truly dedicated. It was a pleasure to have their guidance.",
+      stars: 5
+    },
+    {
+      image: "https://hn49je4ukt.wpdns.site/wp-content/uploads/2025/07/Cristian-Manolache.png",
+      name: "Cristian-Manolache",
+      content: "Thanks to Veritas Pathways, I found the perfect program that aligned with my goals. Their support team was always responsive and encouraging.",
+      stars: 5
+    },
+
+     {
+      image: "https://hn49je4ukt.wpdns.site/wp-content/uploads/2025/07/Emil-Alex.png",
+      name: "Emil Alex",
+      content: "I had a great experience with the Social Science programme. I received continuous help and support throughout the entire journey — from admission to the end of the programme. I’m truly thankful for everything they’ve done for me. I will definitely recommend it to others",
+      stars: 5
+    },
+
+    {
+      image: "https://hn49je4ukt.wpdns.site/wp-content/uploads/2025/07/Sonya-Elena.png",
+      name: "Sonya-Elena",
+      content: "As an international student, I was confused about where to start. Veritas Pathways simplified everything and made my dream of higher education possible",
+      stars: 5
+    },
+
+    {
+      image: "https://hn49je4ukt.wpdns.site/wp-content/uploads/2025/07/Ina-Macrinici.png",
+      name: "Ina-Macrinici",
+      content: "The Engineering programme was both challenging and rewarding. It gave me a strong foundation in technical skills and practical knowledge. The support from instructors made a real difference in my academic growth.",
+      stars: 5
+    },
+
+    {
+      image: "https://hn49je4ukt.wpdns.site/wp-content/uploads/2025/07/Daniela-corbu.png",
+      name: "Daniela corbu",
+      content: "The language support courses helped me build the confidence to communicate clearly in academic and professional settings. The teachers were patient, supportive, and truly dedicated to helping us succeed.",
+      stars: 5
+    }
+
+    
+  ];
+
+  // Create testimonial card
+  function createTestimonialCard(testimonial) {
+    const card = document.createElement('div');
+    card.className = 'testimonial-card';
+    const starsHtml = '★'.repeat(testimonial.stars).split('').map(star => `<span class="star">${star}</span>`).join('');
+    
+    card.innerHTML = `
+      <div class="quote-icon">"</div>
+      <div class="profile-section">
+        <img src="${testimonial.image}" alt="${testimonial.name}" class="profile-image23" loading="lazy" />
+        <div class="profile-info">
+          <h3>${testimonial.name}</h3>
+          <div class="stars">${starsHtml}</div>
+        </div>
+      </div>
+      <div class="divider-line"></div>
+      <p class="testimonial-text">${testimonial.content}</p>
+    `;
+    return card;
+  }
+
+  // Initialize slider
+  const track = document.getElementById('testimonialSliderTrack');
+  const container = track.parentElement;
+  
+  // Duplicate testimonials for seamless looping
+  const duplicatedTestimonials = [...testimonials, ...testimonials, ...testimonials];
+  
+  // Add cards to track
+  duplicatedTestimonials.forEach(testimonial => {
+    track.appendChild(createTestimonialCard(testimonial));
+  });
+
+  // Animation variables
+  let position = 0;
+  let speed = 1;
+  let animationId = null;
+  let isRunning = true;
+  
+  // Set speed based on screen size
+  function setSpeed() {
+    if (window.innerWidth < 576) {
+      speed = 0.5;
+    } else if (window.innerWidth < 992) {
+      speed = 0.75;
+    } else {
+      speed = 1;
+    }
+  }
+  
+  setSpeed();
+  
+  // Animation function
+  function animate() {
+    if (!isRunning) return;
+    
+    position -= speed;
+    track.style.transform = `translateX(${position}px)`;
+    
+    // Check if we need to loop
+    const firstCard = track.children[0];
+    if (firstCard) {
+      const cardWidth = firstCard.offsetWidth + 
+                       parseInt(window.getComputedStyle(firstCard).marginLeft) + 
+                       parseInt(window.getComputedStyle(firstCard).marginRight);
+      
+      if (position <= -cardWidth) {
+        track.appendChild(firstCard);
+        position += cardWidth;
+        track.style.transform = `translateX(${position}px)`;
+      }
+    }
+    
+    animationId = requestAnimationFrame(animate);
+  }
+  
+  // Start animation
+  animate();
+  
+  // Pause on hover
+  container.addEventListener('mouseenter', () => {
+    isRunning = false;
+  });
+  
+  container.addEventListener('mouseleave', () => {
+    isRunning = true;
+    animate();
+  });
+  
+  // Handle window resize
+  window.addEventListener('resize', function() {
+    setSpeed();
+  });
+});
+</script>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px 20px;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .main-video {
+            margin-bottom: 30px;
+        }
+
+        .vedioFieltsize {
+            width: 220px !important;
+            height: 180px !important;
+            display: block !important;
+            background-color: black;
+            border-radius: 15px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #6c757d;
+            margin-bottom: 40px;
+        }
+
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            flex: 1 1 calc(25% - 20px);
+            min-width: 280px;
+            max-width: 320px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-video {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background: #000;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .card .vedioFieltsize {
+            width: 100% !important;
+            height: 100% !important;
+            border-radius: 12px 12px 0 0;
+            margin: 0;
+        }
+
+        .card-content {
+            padding: 24px;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .card-description {
+            font-size: 0.95rem;
+            color: #6c757d;
+            line-height: 1.5;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 1200px) {
+            .card {
+                flex: 1 1 calc(25% - 20px);
+                min-width: unset;
+            }
+        }
+
+        @media (max-width: 1199px) and (min-width: 768px) {
+            .card {
+                flex: 1 1 calc(33.333% - 20px);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .card {
+                flex: 1 1 100%;
+                min-width: unset;
+                max-width: unset;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 10px;
+            }
+            
+            .card-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- <div class="header-section">
+            <div class="main-video">
+                <video class="vedioFieltsize"  
+                       src="https://storage.googleapis.com/msgsndr/IozfMEhLRvhp7ELc2SYe/media/68baa04862a05f79f06daa6c.mp4"  
+                       controls> 
+                </video>
+            </div>
+            
+            <h1>Communication Discovery</h1>
+            <p class="subtitle">See all the ways your child already shares their thoughts and feelings</p>
+        </div> -->
+
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-video">
+                    <video class="vedioFieltsize"  
+                           src="https://storage.googleapis.com/msgsndr/IozfMEhLRvhp7ELc2SYe/media/68baa04862a05f79f06daa6c.mp4"  
+                           controls> 
+                    </video>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Communication Discovery</h3>
+                    <p class="card-description">See all the ways your child already shares their thoughts and feelings</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-video">
+                    <video class="vedioFieltsize"  
+                           src="https://storage.googleapis.com/msgsndr/IozfMEhLRvhp7ELc2SYe/media/68baa06baf0b9d3c0c6ffeec.mp4"  
+                           controls> 
+                    </video>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Playful Learning</h3>
+                    <p class="card-description">Simple activities that feel like fun but build real skills</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-video">
+                    <video class="vedioFieltsize"  
+                           src="https://storage.googleapis.com/msgsndr/IozfMEhLRvhp7ELc2SYe/media/68baa099af0b9dcfa27003ae.mp4"  
+                           controls> 
+                    </video>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Genuine Excitement</h3>
+                    <p class="card-description">Watch your child's joy when they realize you understand them</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-video">
+                    <img class="vedioFieltsize" 
+     src="https://storage.googleapis.com/msgsndr/IozfMEhLRvhp7ELc2SYe/media/68baa10522e8c759e5cec5dc.png" 
+     alt="image description">
+
+                
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Parental Confidence</h3>
+                    <p class="card-description">Know exactly how to help, even on tough days</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto-playing Video</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+   
+        video {
+            width: 500px;
+            height: 550px;
+            object-fit: cover;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <video 
+        autoplay 
+        muted 
+        loop 
+        playsinline
+        preload="auto"
+        poster=""
+        id="backgroundVideo">
+        <source src="https://storage.googleapis.com/msgsndr/IozfMEhLRvhp7ELc2SYe/media/68c012747f917b786c8a6554.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <script>
+        // Ensure video plays even if autoplay fails
+        document.addEventListener('DOMContentLoaded', function() {
+            const video = document.getElementById('backgroundVideo');
+            
+            // Force play if autoplay doesn't work
+            video.play().catch(function(error) {
+                console.log('Autoplay failed:', error);
+            });
+            
+            // Ensure loop continues without interruption
+            video.addEventListener('ended', function() {
+                video.currentTime = 0;
+                video.play();
+            });
+            
+            // Handle any loading errors
+            video.addEventListener('error', function() {
+                console.log('Video loading error');
+            });
+        });
+    </script>
+</body>
+</html>
