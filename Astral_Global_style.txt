@@ -1,0 +1,436 @@
+.ogg-font-italic-d {
+	font-family: 'Ogg-RegularItalic', serif !important;
+	font-size: 36px !important;
+	
+	background-image: linear-gradient(
+    90deg,
+    #8B81E2 0%,
+    #7860ED 53%,
+    #29C4D4 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  position: relative;
+}
+
+.ogg-font-italic{
+  font-family: 'Ogg-RegularItalic', serif !important;
+	font-size: 70px !important;
+	
+	background-image: linear-gradient(
+    90deg,
+    #8B81E2 0%,
+    #7860ED 53%,
+    #29C4D4 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  position: relative;
+}
+
+@media (max-width: 767px) {
+	.ogg-font-italic {
+		font-size: 44px !important;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+	.ogg-font-italic {
+		font-size: 44px !important;
+	}
+}
+
+@media (min-width: 1024px) and (max-width: 1200px) {
+	.ogg-font-italic {
+		font-size: 50px !important;
+	}
+}
+
+/* --------- Tab Code ---------- */
+
+@media (max-width: 767px) {
+	#who-we-work .e-n-tabs-heading {
+		display: grid !important;
+		grid-template-columns: repeat(2, 1fr) !important;
+		gap: 0px !important;
+	}
+	
+	#e-n-tab-title-1395095701 {
+		border-radius: 16px 0 0 0;
+	}
+	
+	#e-n-tab-title-1395095702 {
+		border-radius: 0 16px 0 0;
+	}
+	
+	/* 	2nd Tab */
+	#what-we-do .e-n-tabs-heading {
+    background: rgba(255, 255, 255, 0.50);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+}
+
+@media (min-width: 1025px) {
+	#e-n-tab-title-1395095701 {
+		border-radius: 16px 0 0 0;
+	}
+
+	#e-n-tab-title-1395095704 {
+		border-radius: 0 16px 0 0;
+	}
+}
+
+/* ----------- Buttons ---------- */
+
+/* -------- Primary btn Start ----- */
+.primary-btn {
+  position: relative;
+  border-radius: 23px;
+  background: transparent;
+  overflow: hidden;
+  z-index: 1;
+
+  background-image: linear-gradient(
+    90deg,
+    #8B81E2 0%,
+    #7860ED 53%,
+    #29C4D4 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  transition: all 0.4s ease;
+}
+
+.primary-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: 23px;
+
+  background: linear-gradient(
+    90deg,
+    #8B81E2 0%,
+    #7860ED 53%,
+    #29C4D4 100%
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.primary-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 23px;
+  background: linear-gradient(
+    90deg,
+    #8B81E2 0%,
+    #7860ED 53%,
+    #29C4D4 100%
+  );
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.primary-btn:hover::after {
+  opacity: 1;
+}
+
+.primary-btn:hover {
+  -webkit-text-fill-color: #fff;
+  color: #fff;
+}
+
+/* -------- Primary Btn End ----- */
+
+/* -------- Primary Btn 2 Start ----- */
+
+.primary-btn-2 {
+  position: relative;
+  border-radius: 23px;
+  background: transparent;
+  overflow: hidden;
+  z-index: 1;
+  transition: all 0.4s ease;
+}
+
+/* Gradient border */
+.primary-btn-2::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: 23px;
+  background: linear-gradient(
+    90deg,
+    #8B81E2 0%,
+    #7860ED 53%,
+    #29C4D4 100%
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+}
+
+/* Gradient background */
+.primary-btn-2::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 23px;
+  background: linear-gradient(
+    90deg,
+    #8B81E2 0%,
+    #7860ED 53%,
+    #29C4D4 100%
+  );
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* Hover → gradient visible */
+.primary-btn-2:hover::after {
+  opacity: 1;
+}
+
+/* -------- Primary Btn 2 End ----- */
+
+/* -------- Secondary Btn Start ----- */
+
+.secondary-btn {
+  position: relative;
+  border-radius: 23px;
+  background: transparent;
+  overflow: hidden;
+  z-index: 1;
+
+  /* NORMAL = old hover */
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+
+  transition: all 0.4s ease;
+}
+
+/* Gradient border (old normal) */
+.secondary-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: 23px;
+
+  background: linear-gradient(
+    90deg,
+    #8B81E2 0%,
+    #7860ED 53%,
+    #29C4D4 100%
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+/* Gradient background (old hover) */
+.secondary-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 23px;
+  background: linear-gradient(
+    90deg,
+    #8B81E2 0%,
+    #7860ED 53%,
+    #29C4D4 100%
+  );
+  z-index: -1;
+
+  /* NORMAL = visible */
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+/* HOVER = old normal */
+.secondary-btn:hover::after {
+  opacity: 0;
+}
+
+.secondary-btn:hover {
+  background-image: linear-gradient(
+    90deg,
+    #8B81E2 0%,
+    #7860ED 53%,
+    #29C4D4 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* -------- Secondary Btn End ----- */
+
+/* ------ Secondary Btn 2 Start ----- */
+.secondary-btn-2 {
+  position: relative;
+  border-radius: 23px;
+  background: transparent;
+  overflow: hidden;
+  z-index: 1;
+  transition: all 0.4s ease;
+}
+
+/* Gradient border */
+.secondary-btn-2::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: 23px;
+  background: linear-gradient(
+    90deg,
+    #8B81E2 0%,
+    #7860ED 53%,
+    #29C4D4 100%
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+}
+
+/* Gradient background */
+.secondary-btn-2::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 23px;
+  background: linear-gradient(
+    90deg,
+    #8B81E2 0%,
+    #7860ED 53%,
+    #29C4D4 100%
+  );
+  z-index: -1;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+/* Hover → bg transparent, text untouched */
+.secondary-btn-2:hover::after {
+  opacity: 0;
+}
+/* ------- Secondary Btn 2 End ----- */
+
+/* -------- Form Button ---------- */
+#form-secondary-btn {
+  position: relative;
+  border-radius: 23px;
+  background: transparent;
+  overflow: hidden;
+  z-index: 1;
+
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+
+  transition: all 0.4s ease;
+}
+
+#form-secondary-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: 23px;
+
+  background: linear-gradient(
+    90deg,
+    #8B81E2 0%,
+    #7860ED 53%,
+    #29C4D4 100%
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+#form-secondary-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 23px;
+  background: linear-gradient(
+    90deg,
+    #8B81E2 0%,
+    #7860ED 53%,
+    #29C4D4 100%
+  );
+  z-index: -1;
+
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+#form-secondary-btn:hover::after {
+  opacity: 0;
+}
+
+#form-secondary-btn:hover {
+  background-image: linear-gradient(
+    90deg,
+    #8B81E2 0%,
+    #7860ED 53%,
+    #29C4D4 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* --------- SVG ---------- */
+.glow-icon .elementor-icon-list-icon svg {
+  filter:
+    drop-shadow(0 0 5px rgba(126, 227, 161, 0.9))
+    drop-shadow(0 0 50px rgba(126, 227, 161, 0.65))
+    drop-shadow(0 0 105px rgba(126, 227, 161, 0.4))
+    drop-shadow(0 0 85px rgba(126, 227, 161, 0.25));
+  overflow: visible;
+}
+
+
