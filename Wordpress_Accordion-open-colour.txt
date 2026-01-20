@@ -1,0 +1,49 @@
+/* =========================
+   ACTIVE ACCORDION ITEM
+   (MainAccordion only)
+========================= */
+.MainAccordion details.e-n-accordion-item[open] {
+  background: linear-gradient(
+    90deg,
+    #8B81E233 0%,
+    #7860ED33 53%,
+    #29C4D433 100%
+  );
+  border-radius: 16px;
+  overflow: hidden; /* removes any visual break */
+  border: none !important;
+}
+
+/* =========================
+   HEADER (TRANSPARENT)
+========================= */
+.MainAccordion details.e-n-accordion-item[open]
+> summary.e-n-accordion-item-title {
+  background: transparent !important;
+  border: none !important;
+  margin-bottom: 0 !important;
+  border-radius: 0;
+}
+
+/* =========================
+   CONTENT (TRANSPARENT)
+========================= */
+.MainAccordion details.e-n-accordion-item[open]
+.e-n-accordion-item-content,
+.MainAccordion details.e-n-accordion-item[open]
+.Item_contents {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* =========================
+   REMOVE ELEMENTOR DIVIDERS
+========================= */
+.MainAccordion details.e-n-accordion-item {
+  box-shadow: none !important;
+}
+
+.MainAccordion summary.e-n-accordion-item-title::after,
+.MainAccordion summary.e-n-accordion-item-title::before {
+  display: none !important;
+}
