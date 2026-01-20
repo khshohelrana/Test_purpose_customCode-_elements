@@ -1,0 +1,50 @@
+.step-hover * {
+  transition: all 0.3s ease;
+}
+
+/* h2 & p hover gradient */
+.step-hover:hover h2,
+.step-hover:hover p {
+  background: linear-gradient(90deg, #29C4D4 0%, #7860ED 50%, #B881E2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* h3 normal */
+.step-hover h3 {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: #71A2D8;
+}
+
+/* h3 hover */
+.step-hover:hover h3 {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke-width: 1px !important;
+  -webkit-text-stroke-color: #71A2D8 !important;
+}
+
+/* ========== MOBILE ========== */
+@media (max-width: 767px) {
+
+  /* Remove hover selectors for mobile */
+  .step-hover h2,
+  .step-hover p {
+    /* normal gradient text */
+    background: linear-gradient(90deg, #29C4D4 0%, #7860ED 50%, #B881E2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: inherit; /* Elementor default color */
+  }
+
+  .step-hover h3 {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    -webkit-text-stroke-width: 1px !important;
+    -webkit-text-stroke-color: #71A2D8 !important;
+  }
+
+}
